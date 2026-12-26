@@ -4,27 +4,26 @@ import { ExternalLink, Star, GitFork, Lock, Globe } from 'lucide-react'
 import Link from 'next/link'
 
 const projects = [
-
   {
-    name: "AI Docs Generator",
+    name: "Explain This Diff - Browser Extension",
+    desc: "Reviewing a pull request often means reading a wall of red/green diff lines before understanding what actually changed and why. This extension adds a one-click summary layer on top of GitHub's own diff view, so a reviewer gets the gist immediately and can dig into specifics only where needed.",
+    href: "https://github.com/manish012321/Explain-This-Diff",
+    visibility: "Public",
+    stars: 0,
+    forks: 3,
+    tags: ["JavaScript", "Manifest V3", "Node.js", "Express.js", "Groq AI"],
+    img: null,
+  },
+  {
+    name: "AI-powered Docs Generator",
     desc: "An AI-powered document generator that transforms raw text into 8 professional document types — resumes, SOPs, meeting notes, reports, and more — with structured output, PDF export, and multi-model fallback.",
-    href: "https://github.com/manish012321/AI-Docs-Generator",
+    href: "https://www.generatordocs.me/",
     visibility: "Public",
     stars: 0,
     forks: 1,
-    tags: ["React", "Node.js", "Gemini", "MongoDB", "Tailwind"],
+    tags: ["MERN", "Gemini AI", "Zustand", "JWT", "PDFKit"],
     img: "/sop.png",
   },
-{
-  name: "Offbeat Pixels - Growth Services & Tools",
-  desc: "A digital agency platform featuring dedicated Growth Services, interactive Tools, and Careers sections. Growth Services covers GTM strategy, SEO/GEO, digital marketing, LinkedIn marketing, email marketing, CRM automation, and website development. The platform helps businesses explore growth solutions and enables professionals to discover career opportunities.",
-  href: "https://offbeatpixels.com/",
-  visibility: "Public",
-  stars: 0,
-  forks: 0,
-  tags: ["React", "Next.js", "Tailwind CSS", "Growth Marketing", "Web Development"],
-  img: "/offbeatpixels.png",
-},
   {
   name: "Madhuram Stays - Hospitality Website",
   desc: "A modern hospitality website showcasing premium stays in Maldevta, Bhimtal, and Dehradun. Features property galleries, accommodation details, guest experiences, amenities, location information, and booking-focused navigation, designed to help visitors discover peaceful getaways in Uttarakhand.",
@@ -36,16 +35,6 @@ const projects = [
   img: "/madhuram-stays.png",
 },
   {
-    name: "Explain This Diff - Browser Extension",
-    desc: "Reviewing a pull request often means reading a wall of red/green diff lines before understanding what actually changed and why. This extension adds a one-click summary layer on top of GitHub's own diff view, so a reviewer gets the gist immediately and can dig into specifics only where needed.",
-    href: "https://github.com/manish012321/Explain-This-Diff",
-    visibility: "Public",
-    stars: 0,
-    forks: 3,
-    tags: ["Javascript", "AI", "Express"],
-    img: null,
-  },
-{
     name: "Groom & Glow - Unisex Salon Website",
     desc: "A premium unisex salon and beauty website featuring service catalogs, interactive before-and-after transformations, master stylist profiles, client reviews, membership offers, and online appointment booking. Designed with an elegant, modern aesthetic to deliver a refined salon experience.",
     href: "https://frontend-delta-blush-69.vercel.app/",
@@ -85,7 +74,7 @@ const page = () => {
 
       {/* Right Content */}
       <div className='md:w-3/5 p-4 md:p-8'>
-        <div className='rounded-none md:rounded-xl border-y md:border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#0D1117]'>
+        <div className='page-card rounded-none md:rounded-xl border-y md:border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-night'>
 
           {/* Header */}
           <div className='flex items-center gap-2 px-4 py-3 border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 md:rounded-t-xl'>
@@ -101,13 +90,13 @@ const page = () => {
           </div>
 
           {/* Projects List */}
-          <div className='divide-y divide-zinc-200 dark:divide-zinc-700'>
+          <div className='page-rows divide-y divide-zinc-200 dark:divide-zinc-700'>
             {projects.map((project) => (
-              <div key={project.name} className='p-5 md:p-6 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors'>
+              <div key={project.name} className='row-lift p-5 md:p-6 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors'>
                 <div className='flex items-start gap-4'>
 
                   {/* Image or Placeholder */}
-                  <div className='w-12 h-12 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 shrink-0 flex items-center justify-center'>
+                  <div className='row-thumb w-12 h-12 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 shrink-0 flex items-center justify-center'>
                     {project.img ? (
                       <img src={project.img} alt={project.name} className='w-full h-full object-cover' />
                     ) : (

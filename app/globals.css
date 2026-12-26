@@ -2,6 +2,51 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Palette: Himalayan glacier blue, with buransh (rhododendron) red as the one accent.
+   Overriding the blue scale recolours every existing blue-* utility. */
+@theme {
+  --color-blue-50: #eef5fa;
+  --color-blue-100: #d8e8f3;
+  --color-blue-200: #b3d1e5;
+  --color-blue-300: #8abbd9;
+  --color-blue-400: #5fa3cb;
+  --color-blue-500: #3179a8;
+  --color-blue-600: #25658f;
+  --color-blue-700: #1e5174;
+  --color-blue-800: #1c4460;
+  --color-blue-900: #17384f;
+  --color-buransh: #c8323c;
+  --color-night: #0c1620;
+
+  --animate-slide-in: slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-pop-in: pop-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-theme-icon: theme-icon 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-send: send 0.8s ease-in-out infinite;
+
+  @keyframes slide-in { from { transform: translateX(100%); } }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(-10px) scale(0.98); } }
+  @keyframes theme-icon { from { opacity: 0; transform: rotate(-90deg) scale(0.5); } }
+  @keyframes send { 50% { transform: translate(3px, -3px); } }
+}
+
+:root {
+  --header-h: 104px;
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-bricolage), sans-serif;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: 2px;
+  }
+}
+
 /* Hide default cursor on desktop */
 @media (pointer: fine) {
   * {
@@ -21,6 +66,7 @@ body {
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 /* Outer animated cursor */
@@ -77,5 +123,188 @@ html {
   .custom-cursor-ring,
   .custom-cursor-dot {
     display: none;
+  }
+}
+
+
+/* ---------- Mountain scenery, shared by the hero and the game ----------
+   Dawn in light mode, moonlight in dark mode. Images are in public/scene. */
+.scene {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#6f9fc8, #b9cddb 38%, #f0d9c8 66%, #f7cfa9);
+}
+
+.scene-night,
+.scene-stars { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }
+.scene-night { background: linear-gradient(#050d1a, #10243c 55%, #2a4663); }
+.dark .scene-night,
+.dark .scene-stars { opacity: 1; }
+
+.scene-stars i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 5s ease-in-out infinite;
+}
+@keyframes twinkle { 50% { opacity: 0.25; } }
+
+/* The sun sets behind the peaks as the moon climbs, and back again. */
+.scene-sun,
+.scene-moon {
+  position: absolute;
+  top: 16%;
+  left: 61%;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1), opacity 1.1s ease;
+}
+.scene-sun {
+  width: 34px;
+  height: 34px;
+  background: radial-gradient(#fffdf4 45%, #ffeec2);
+  box-shadow: 0 0 24px 10px rgb(255 240 200 / 80%), 0 0 90px 45px rgb(255 214 150 / 45%);
+}
+.scene-moon {
+  width: 30px;
+  height: 30px;
+  background:
+    radial-gradient(circle at 35% 38%, rgb(140 155 172 / 45%) 0 11%, transparent 20%),
+    radial-gradient(circle at 62% 58%, rgb(140 155 172 / 40%) 0 14%, transparent 25%),
+    radial-gradient(circle at 48% 78%, rgb(140 155 172 / 30%) 0 8%, transparent 16%),
+    #f1f4f7;
+  box-shadow: 0 0 22px 5px rgb(205 222 240 / 35%), 0 0 80px 30px rgb(160 190 225 / 18%);
+  transform: translateY(170px);
+  opacity: 0;
+}
+.dark .scene-sun { transform: translateY(170px); opacity: 0; }
+.dark .scene-moon { transform: none; opacity: 1; }
+
+.scene-clouds {
+  position: absolute;
+  inset: 0 -8% auto;
+  height: 62%;
+  background: url("/scene/clouds.webp") center / 100% 100%;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+  animation: cloud-drift 80s ease-in-out infinite alternate;
+}
+.dark .scene-clouds { opacity: 0.16; }
+@keyframes cloud-drift {
+  from { transform: translateX(-5%); }
+  to { transform: translateX(5%); }
+}
+
+.scene-layer { position: absolute; pointer-events: none; }
+.scene-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  transition: filter 0.9s ease;
+}
+.dark .scene-layer img { filter: brightness(0.36) saturate(0.5) sepia(0.35) hue-rotate(175deg) contrast(1.08); }
+
+.ridgeline { height: 260px; }
+/* Wider than the frame, so drifting never shows an edge */
+.ridgeline-layer { inset: 0 -28px; }
+
+@media (max-width: 767px) {
+  .ridgeline { height: 190px; }
+}
+
+/* ---------- Game field ---------- */
+.game-field .scene-sun,
+.game-field .scene-moon { top: 9%; left: 80%; scale: 1.5; }
+.game-field .scene-clouds { height: 46%; }
+.game-peaks { inset: auto 0 88px; height: 300px; }
+.game-forest { inset: auto 0 98px; height: 210px; }
+.game-meadow { inset: auto 0 0; height: 132px; }
+
+.dark .game-meadow img { filter: brightness(0.36) saturate(0.65) hue-rotate(25deg); }
+
+.game-target { transition: filter 0.9s ease; }
+.dark .game-target svg { filter: brightness(0.62) saturate(0.8); }
+
+/* ---------- Page and list motion ----------
+   Fill mode is "backwards" so no transform is left behind afterwards. */
+.page-card {
+  overflow: hidden;
+  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.page-rows > * {
+  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(0.12s + var(--i, 0) * 0.07s);
+}
+
+.page-rows > :nth-child(2) { --i: 1; }
+.page-rows > :nth-child(3) { --i: 2; }
+.page-rows > :nth-child(4) { --i: 3; }
+.page-rows > :nth-child(n + 5) { --i: 4; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+/* A red marker grows down the edge of the row being pointed at */
+.row-lift { position: relative; }
+
+.row-lift::before,
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-buransh);
+  transform-origin: top;
+}
+
+.row-lift::before {
+  left: 0;
+  transform: scaleY(0);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.row-lift:hover::before,
+.row-lift:focus-within::before { transform: scaleY(1); }
+
+.row-thumb { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.row-lift:hover .row-thumb { transform: scale(1.12) rotate(-3deg); }
+
+.timeline { position: relative; }
+.timeline::before { left: -2px; transform: scaleY(0); }
+
+/* Scroll-linked; browsers without support simply show the finished state */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline::before {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 55%;
+    }
+
+    .reveal {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes draw { to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

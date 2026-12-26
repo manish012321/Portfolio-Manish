@@ -41,6 +41,48 @@ function startDrag(creature, x, y, draggingRef, dragStartRef) {
   positionCreature(creature);
 }
 
+function SceneImage({ name, className }) {
+  return (
+    <div className={`scene-layer ${className}`} aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+      <img src={`/scene/${name}.webp`} alt="" loading="lazy" draggable={false} />
+    </div>
+  );
+}
+
+// The wicker basket the player aims for. The label is part of the picture.
+function Basket() {
+  return (
+    <svg viewBox="0 0 112 96" className="absolute -left-2 h-24 w-28 max-w-none overflow-visible" role="img" aria-label="Drop here">
+      <defs>
+        <pattern id="wicker" width="14" height="10" patternUnits="userSpaceOnUse">
+          <rect width="14" height="10" fill="#7d5229" />
+          <rect x="0.5" y="0.5" width="8" height="4" rx="2" fill="#c89557" />
+          <rect x="7.5" y="5.5" width="8" height="4" rx="2" fill="#b98347" />
+          <rect x="-6.5" y="5.5" width="8" height="4" rx="2" fill="#b98347" />
+          <rect x="1.5" y="1" width="6" height="1" rx="0.5" fill="#e6bd84" />
+        </pattern>
+        <linearGradient id="basket-shade">
+          <stop stopColor="#2b1707" stopOpacity="0.55" />
+          <stop offset="0.35" stopColor="#2b1707" stopOpacity="0.08" />
+          <stop offset="0.7" stopColor="#fff2d8" stopOpacity="0.14" />
+          <stop offset="1" stopColor="#2b1707" stopOpacity="0.4" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="56" cy="92" rx="46" ry="6" fill="#14230d" opacity="0.45" />
+      <path d="M14 38 C10 -14 102 -14 98 38" fill="none" stroke="#7d5229" strokeWidth="6" />
+      <path d="M14 38 C10 -14 102 -14 98 38" fill="none" stroke="#d3a468" strokeWidth="3" strokeDasharray="5 3" />
+      <ellipse cx="56" cy="38" rx="49" ry="10" fill="#3a2210" />
+      <path d="M7 38 C7 52 105 52 105 38 L94 84 C90 94 22 94 18 84 Z" fill="url(#wicker)" />
+      <path d="M7 38 C7 52 105 52 105 38 L94 84 C90 94 22 94 18 84 Z" fill="url(#basket-shade)" />
+      <ellipse cx="56" cy="38" rx="49" ry="10" fill="none" stroke="#8a5c30" strokeWidth="6" />
+      <ellipse cx="56" cy="37.5" rx="49" ry="10" fill="none" stroke="#dcae72" strokeWidth="3" strokeDasharray="6 3" />
+      <rect x="25" y="59" width="62" height="19" rx="4" fill="#fbf3e2" />
+      <text x="56" y="72.5" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#4a2d12">Drop here</text>
+    </svg>
+  );
+}
+
 export default function EeveeGame() {
   const containerRef = useRef(null);
   const targetRef = useRef(null);
@@ -378,23 +420,25 @@ export default function EeveeGame() {
 
       <div
         ref={containerRef}
-        className="relative h-[480px] w-full cursor-crosshair overflow-hidden bg-gradient-to-b from-sky-300 via-sky-200 to-emerald-100 dark:from-indigo-950 dark:via-indigo-900 dark:to-slate-800"
+        className="scene game-field h-[480px] w-full cursor-crosshair select-none"
       >
-        <div className="pointer-events-none absolute right-10 top-8 h-16 w-16 rounded-full bg-amber-200 shadow-[0_0_45px_18px_rgba(253,224,71,0.45)] dark:hidden" />
-        <div className="pointer-events-none absolute right-10 top-8 hidden h-14 w-14 rounded-full bg-slate-100 shadow-[0_0_40px_14px_rgba(226,232,240,0.3)] dark:block" />
-        <div className="pointer-events-none absolute left-[12%] top-16 h-9 w-28 rounded-full bg-white/45 blur-md" />
-        <div className="pointer-events-none absolute left-[58%] top-28 h-8 w-24 rounded-full bg-white/40 blur-md" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-emerald-700/70 to-emerald-500/50 dark:from-emerald-950/90 dark:to-emerald-800/75" />
+        <div className="scene-night" />
+        <div className="scene-sun" />
+        <div className="scene-moon" />
+        <div className="scene-clouds" />
+        <SceneImage name="peaks" className="game-peaks" />
+        <SceneImage name="forest" className="game-forest" />
+        <SceneImage name="meadow" className="game-meadow" />
         {showMessage && (
-          <p className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-gray-400">
+          <p className="pointer-events-none absolute inset-x-4 top-[20%] z-20 mx-auto w-fit rounded-full bg-white/90 px-5 py-2 text-center text-sm font-medium text-slate-800 shadow-md dark:bg-slate-900/85 dark:text-slate-100">
             Click to spawn an Eevee · Drag back and release to throw
           </p>
         )}
         <div
           ref={targetRef}
-          className="pointer-events-none absolute bottom-9 left-1/2 flex h-24 w-24 -translate-x-1/2 items-center justify-center rounded-xl border-2 border-dashed border-white/90 bg-white/45 text-xs text-sky-800 shadow-sm backdrop-blur-sm dark:border-white/70 dark:bg-white/15 dark:text-white"
+          className="game-target pointer-events-none absolute bottom-9 left-1/2 h-24 w-24 -translate-x-1/2"
         >
-          Drop here
+          <Basket />
         </div>
         <svg ref={aimRef} className="pointer-events-none absolute inset-0 h-full w-full" />
       </div>

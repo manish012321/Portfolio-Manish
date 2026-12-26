@@ -21,13 +21,13 @@ const Sidebar = ({ menu, setMenu }) => {
     <>
       {/* Overlay */}
       <div
-        className="fixed inset-0 bg-black/50 z-40"
+        className="fixed inset-0 bg-black/50 z-40 animate-fade-in"
         onClick={() => setMenu(false)}
       />
 
       {/* Sidebar */}
       <div
-        className="fixed top-0 right-0 h-full w-72 bg-gray-200 dark:bg-[#0D1117] shadow-xl z-50 flex flex-col overflow-y-auto animate-slide-in"
+        className="fixed top-0 right-0 h-full w-72 bg-gray-200 dark:bg-night shadow-xl z-50 flex flex-col overflow-y-auto animate-slide-in"
         onClick={(e) => e.stopPropagation()}
       >
 
@@ -68,7 +68,7 @@ const Sidebar = ({ menu, setMenu }) => {
 
           {/* Bio */}
           <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-            Building responsive websites and powerful web applications.
+            Building scalable web applications with React, Next.js, TypeScript and Node.js.
           </p>
 
           {/* Divider */}
@@ -77,24 +77,24 @@ const Sidebar = ({ menu, setMenu }) => {
           {/* Location & GitHub */}
           <div className="flex flex-col gap-2 w-full">
             <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-              <MapPin size={14} className="text-blue-500" />
-              <span className="text-xs">Uttarakhand, India</span>
+              <MapPin size={14} className="shrink-0 text-blue-500" />
+              <span className="text-xs">Dehradun, Uttarakhand, India</span>
             </div>
             <Link
               href="https://github.com/manish012321"
               target="_blank"
               className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
             >
-              <GitBranch size={14} className="text-blue-500" />
-              <span>github.com/manishsuriyal</span>
-              <ExternalLink size={10} />
+              <GitBranch size={14} className="shrink-0 text-blue-500" />
+              <span>github.com/manish012321</span>
+              <ExternalLink size={10} className="shrink-0" />
             </Link>
           </div>
 
           {/* Stats */}
           <div className="flex gap-4 w-full justify-center">
             <div className="text-center">
-              <p className="text-lg font-bold text-gray-900 dark:text-white">5</p>
+              <p className="text-lg font-bold text-gray-900 dark:text-white">6</p>
               <p className="text-xs text-gray-500 dark:text-gray-400">Projects</p>
             </div>
             <div className="w-px bg-gray-200 dark:bg-zinc-700" />
@@ -104,8 +104,8 @@ const Sidebar = ({ menu, setMenu }) => {
             </div>
             <div className="w-px bg-gray-200 dark:bg-zinc-700" />
             <div className="text-center">
-              <p className="text-lg font-bold text-gray-900 dark:text-white">10+</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Technologies Learned</p>
+              <p className="text-lg font-bold text-gray-900 dark:text-white">30+</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Technologies</p>
             </div>
           </div>
 

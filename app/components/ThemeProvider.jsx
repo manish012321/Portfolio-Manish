@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { MotionConfig } from "motion/react";
 import Navbar from "./Navbar";
 
 const ThemeProvider = ({ children }) => {
@@ -21,10 +22,12 @@ const ThemeProvider = ({ children }) => {
   if (!mounted) return null;
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className={`min-h-screen dark:text-gray-100 dark:bg-gray-900 ${dark ? "dark" : ""}`}>
       <Navbar dark={dark} setDark={toggleDark} />
       <main>{children}</main>
     </div>
+    </MotionConfig>
   );
 };
 

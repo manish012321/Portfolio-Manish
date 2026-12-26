@@ -8,13 +8,14 @@ const RESUME_FILE = '/Manish_Suriyal_Full_Stack_Developer_resume.pdf'
 
 const experience = [
     {
-        role: 'Full Stack Developer',
-        company: 'Offbeat Pixels',
-        period: 'Jul 2026 - Oct 2026',
+        role: 'Web Developer & Digital Marketer',
+        company: 'RDIT Services Pvt. Ltd.',
+        period: 'Nov 2026 - Present · Dehradun, Uttarakhand',
         points: [
-            'Built and maintained production Full Stack features with React.js, Next.js, TypeScript, Node.js, MongoDB and Tailwind CSS across the SDLC, improving UI responsiveness by 25%.',
-            'Automated deployments with CI/CD pipelines in GitHub Actions and debugged REST API issues in Express.js and Node.js, cutting bug resolution time by 15%.',
-            'Contributed to code reviews and containerized applications with Docker and Kubernetes for consistent cloud infrastructure across development and production.',
+            'Developed responsive website frontend delivering cross-device functionality.',
+            'Managed website hosting and deployment on Hostinger, configuring and maintaining services.',
+            'Optimized on-page and technical SEO to improve content visibility.',
+            'Performed SQL database queries to retrieve and maintain website data.',
         ],
     },
     {
@@ -22,9 +23,11 @@ const experience = [
         company: 'YugaYatra Retail (OPC) Private Limited',
         period: 'May 2026 - Jul 2026',
         points: [
-            'Delivered React.js and Next.js frontend features 20% faster using AI-assisted development tools.',
-            'Built and integrated REST API endpoints with Node.js and Express.js, connecting frontend, backend and database layers in a Full Stack system architecture.',
-            'Modeled PostgreSQL and Supabase schemas and managed Docker containers, improving data retrieval speed by 30%.',
+            'Created responsive frontend features with React and Next.js, focusing on reusable components and UX.',
+            'Built RESTful APIs with Node.js and Express to link frontend and backend services.',
+            'Designed PostgreSQL and Supabase schemas and oversaw database operations.',
+            'Implemented authentication, API integration, and backend communication for core application functionality.',
+            'Used Docker for containerized development and AI-assisted tools to accelerate coding and debugging.',
         ],
     },
 ]
@@ -34,37 +37,36 @@ const projects = [
         name: 'Explain This Diff (Chrome Extension)',
         date: 'Mar 2026',
         tech: 'JavaScript, Manifest V3, Node.js, Express.js, Groq AI',
-        link: 'https://github.com/manish012321',
+        link: 'https://github.com/manish012321/Explain-This-Diff',
         points: [
-            'Built a Full Stack Manifest V3 Chrome extension that adds AI-generated summaries to GitHub pull requests, reducing code review time by 40%.',
-            'Created an Express.js REST API proxy to secure Groq AI credentials; SHA-256 caching cut redundant API calls by 50%.',
+            'Developed a Chrome Manifest V3 extension that injects Groq AI-generated summaries into GitHub pull requests via a JavaScript frontend and Express backend.',
+            'Implemented an Express.js REST API proxy to keep Groq AI credentials server-side and used SHA-256-based caching to reduce repeated API requests.',
         ],
     },
     {
-        name: 'AI-Powered SOP Generator (MERN Stack)',
+        name: 'AI-powered Docs Generator',
         date: 'Jan 2026',
-        tech: 'Zustand, Gemini AI, JWT',
-        link: 'https://github.com/manish012321/SOP-Generator',
+        tech: 'MERN Stack, Google Gemini AI, Zustand, JWT, PDFKit',
+        link: 'https://www.generatordocs.me/',
         points: [
-            'Architected a Full Stack MERN application that turns process descriptions into Standard Operating Procedures (SOPs) with the Gemini AI API, using Zustand for state management.',
-            'Implemented JWT authentication, multi-tenant workspaces with MongoDB and PDF export; deployed on Vercel (frontend) and Render (backend).',
+            'Built a MERN-stack document-generation application integrating Google Gemini AI to support 8 document types.',
+            'Implemented JWT authentication, multi-tenant workspace management, Gemini fallback handling, and dynamic PDF export with PDFKit.',
         ],
     },
 ]
 
 const skills = [
-    { label: 'Languages', items: ['JavaScript', 'TypeScript', 'HTML5', 'CSS3'] },
-    { label: 'Frontend', items: ['React.js', 'Next.js', 'Tailwind CSS', 'Shadcn UI', 'React Router', 'Zustand', 'Responsive Design'] },
-    { label: 'Backend', items: ['Node.js', 'Express.js', 'REST API', 'API Development', 'System Architecture', 'JWT Authentication'] },
-    { label: 'Databases', items: ['MongoDB', 'PostgreSQL', 'Supabase', 'Database Design', 'Schema Design'] },
-    { label: 'DevOps & Cloud', items: ['CI/CD', 'Docker', 'Kubernetes', 'GitHub Actions', 'Git', 'Vercel', 'Render', 'Cloud Deployment', 'Postman'] },
-    { label: 'Methodologies', items: ['Agile', 'Scrum', 'SDLC', 'Code Review'] },
-    { label: 'AI Tools', items: ['Google Gemini', 'Groq AI', 'LLM Integration', 'AI-Assisted Development', 'Prompt Engineering'] },
+    { label: 'Languages', items: ['JavaScript (ES6+)', 'TypeScript', 'C++', 'HTML5', 'CSS3'] },
+    { label: 'Frontend', items: ['React.js', 'Next.js', 'React Hooks', 'Redux Toolkit', 'Tailwind CSS', 'Zustand', 'shadcn/ui', 'Responsive Design'] },
+    { label: 'Backend', items: ['Node.js', 'Express.js', 'REST APIs', 'WebSockets', 'OAuth 2.0', 'JWT', 'Authentication & Authorization'] },
+    { label: 'Databases & ORM', items: ['MongoDB', 'PostgreSQL', 'Supabase', 'Redis', 'Prisma ORM', 'Mongoose', 'SQL'] },
+    { label: 'DevOps & Tools', items: ['Git', 'GitHub Actions', 'CI/CD', 'Docker', 'Postman', 'Vercel', 'Render', 'Hostinger'] },
+    { label: 'Additional Tools', items: ['Google Gemini API', 'Groq API', 'AI-assisted Development', 'SEO'] },
 ]
 
 const contactLink = 'flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 hover:text-blue-400 transition-colors'
 const sectionTitle = 'text-lg font-semibold text-gray-900 dark:text-white'
-const timelineBox = 'mt-4 pl-4 border-l-2 border-zinc-200 dark:border-zinc-700'
+const timelineBox = 'timeline mt-4 pl-4 border-l-2 border-zinc-200 dark:border-zinc-700'
 
 const Bullets = ({ points }) => (
     <ul className='mt-3 space-y-1.5 list-disc pl-4 text-sm text-gray-500 dark:text-gray-400 leading-relaxed'>
@@ -83,7 +85,7 @@ const page = () => {
             {/* Right Content */}
             <div className='md:w-3/5 p-4 md:p-8'>
 
-                <div className='rounded-none md:rounded-xl border-y md:border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#0D1117]'>
+                <div className='page-card rounded-none md:rounded-xl border-y md:border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-night'>
 
                     {/* Header */}
                     <div className='flex items-center gap-2 px-4 py-3 border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 md:rounded-t-xl'>
@@ -106,7 +108,7 @@ const page = () => {
                     <div className='p-5 md:p-8'>
 
                         {/* Profile */}
-                        <div className='flex flex-col md:flex-row md:items-start md:justify-between gap-5'>
+                        <div className='flex flex-col xl:flex-row xl:items-start xl:justify-between gap-5'>
 
                             <div>
 
@@ -115,7 +117,7 @@ const page = () => {
                                 </h1>
 
                                 <p className='text-blue-500 dark:text-blue-400 mt-1 font-medium'>
-                                    Full Stack Developer
+                                    Full Stack Developer | Software Engineer
                                 </p>
 
                                 <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
@@ -123,11 +125,10 @@ const page = () => {
                                 </p>
 
                                 <p className='text-sm text-gray-500 dark:text-gray-400 mt-2 max-w-xl leading-relaxed'>
-                                    Full Stack Developer skilled in JavaScript, TypeScript, React.js,
-                                    Next.js and Node.js. Experienced in REST API development, database
-                                    design, cloud deployment and CI/CD pipelines. Built and shipped an
-                                    AI-powered Chrome extension and a MERN-stack SOP generator. Seeking
-                                    a remote Full Stack Developer role.
+                                    Full Stack Developer experienced building scalable web applications
+                                    with React, Next.js, TypeScript, and Node.js; adept at responsive UI,
+                                    REST API design, database management, authentication, and CI/CD
+                                    pipelines.
                                 </p>
 
                             </div>
@@ -181,7 +182,7 @@ const page = () => {
                                 LinkedIn
                             </Link>
 
-                            <Link href='https://manishsuriyal.dev' target='_blank' className={contactLink}>
+                            <Link href='https://www.manishsuriyal.dev/' target='_blank' className={contactLink}>
                                 <span>🌐</span>
                                 manishsuriyal.dev
                             </Link>
@@ -234,10 +235,6 @@ const page = () => {
 
                                 <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
                                     Dehradun, Uttarakhand · Sep 2023 - Aug 2026
-                                </p>
-
-                                <p className='text-sm text-gray-500 dark:text-gray-400 mt-2'>
-                                    CGPA: 7.1 / 10
                                 </p>
 
                                 <p className='text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed'>

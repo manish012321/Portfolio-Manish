@@ -15,13 +15,13 @@ const contacts = [
   {
     icon: <MapPin size={16} />,
     label: "Location",
-    value: "Uttarakhand, India",
+    value: "Dehradun, Uttarakhand, India",
     href: null,
   },
   {
     icon: <Mail size={16} />,
     label: "GitHub",
-    value: "github.com/manishsuriyal",
+    value: "github.com/manish012321",
     href: "https://github.com/manish012321",
   },
   {
@@ -76,7 +76,7 @@ const page = () => {
 
       {/* Right Content */}
       <div className='md:w-3/5 p-4 md:p-8'>
-        <div className='rounded-none md:rounded-xl border-y md:border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#0D1117]'>
+        <div className='page-card rounded-none md:rounded-xl border-y md:border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-night'>
 
           {/* File Header */}
           <div className='flex items-center gap-2 px-4 py-3 border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 md:rounded-t-xl'>
@@ -134,7 +134,7 @@ const page = () => {
               <h2 className='text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2'>
                 📬 Contact Info
               </h2>
-              <div className='grid grid-cols-1 gap-3'>
+              <div className='page-rows grid grid-cols-1 gap-3'>
                 {contacts.map((item) => (
                   <div key={item.label}>
                     {item.href ? (
@@ -214,7 +214,7 @@ const page = () => {
                 disabled={status === 'sending'}
                 className='flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors cursor-pointer disabled:opacity-50'
               >
-                <Send size={14} />
+                <Send size={14} className={status === 'sending' ? 'animate-send' : ''} />
                 {status === 'sending' ? 'Sending...' : 'Send Message'}
               </button>
 

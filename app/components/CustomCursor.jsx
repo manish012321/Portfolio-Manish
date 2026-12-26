@@ -49,7 +49,10 @@ export default function CustomCursor() {
         animate={{
           width: hovering ? 65 : 38,
           height: hovering ? 65 : 38,
-          borderColor: hovering ? "#818cf8" : "#6366f1",
+          // keep the ring centred on the pointer as it grows
+          marginLeft: hovering ? -32.5 : -19,
+          marginTop: hovering ? -32.5 : -19,
+          borderColor: hovering ? "#3f86b5" : "#c8323c",
           rotate: hovering ? 180 : 0,
         }}
         transition={{

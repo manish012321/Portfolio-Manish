@@ -22,11 +22,11 @@ const SearchPage = ({ search, setSearch }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex justify-center items-start pt-10"
+      className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex justify-center items-start pt-10 animate-fade-in"
       onClick={() => setSearch(!search)}
     >
       <div
-        className="w-full max-w-3xl h-[70vh] bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+        className="animate-pop-in w-full max-w-3xl h-[70vh] bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
 

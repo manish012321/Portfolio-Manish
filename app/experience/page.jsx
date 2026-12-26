@@ -6,38 +6,35 @@ import Image from 'next/image'
 
 const Experience = [
   {
+    name: "Web Developer & Digital Marketer",
+    company: "RDIT Services Pvt. Ltd.",
+    points: [
+      "Developed responsive website frontend delivering cross-device functionality.",
+      "Managed website hosting and deployment on Hostinger, configuring and maintaining services.",
+      "Optimized on-page and technical SEO to improve content visibility.",
+      "Performed SQL database queries to retrieve and maintain website data.",
+    ],
+    duration: "Nov 2026 - Present",
+    location: "Dehradun, Uttarakhand",
+    type: "Current",
+    tags: ["Responsive Design", "Hostinger", "SEO", "SQL"],
+  },
+  {
     name: "Software Engineer Intern",
     company: "YugaYatra Retail (OPC) Private Limited",
-    desc: "Building production features across React, Next.js, Node.js, PostgreSQL and Supabase in a microservices-based environment for e-commerce and PropTech platforms.",
-    duration: "Aug 2026 - Present",
-    desc: "Engineered production features across React, Next.js, Node.js, PostgreSQL, and Supabase. Built foundational architecture from scratch, mastering Supabase for real-time data handling and PostgreSQL for complex relational modeling in a microservices environment.",
+    points: [
+      "Created responsive frontend features with React and Next.js, focusing on reusable components and UX.",
+      "Built RESTful APIs with Node.js and Express to link frontend and backend services.",
+      "Designed PostgreSQL and Supabase schemas and oversaw database operations.",
+      "Implemented authentication, API integration, and backend communication for core application functionality.",
+      "Used Docker for containerized development and AI-assisted tools to accelerate coding and debugging.",
+    ],
     duration: "May 2026 - Jul 2026",
     location: "Remote",
     type: "Internship",
-    tags: [
-      "PostgreSQL",
-      "Supabase"
-    ],
-    href: "https://www.manishsuriyal.dev/",
+    tags: ["React", "Next.js", "Node.js", "Express", "PostgreSQL", "Supabase", "Docker"],
     href: "https://www.yugayatraretail.com/",
-    img: "/yugayatra.png"
-  },
-  {
-    name: "Full Stack Developer Intern",
-    company: "Offbeat Pixels",
-    desc: "Architected and shipped high-quality production code for e-commerce and PropTech applications. Implemented technical SEO strategies (SSR/SSG, Core Web Vitals) and optimized database queries while collaborating in a microservices environment.",
-    duration: "jul 2026 - Oct 2026",
-    location: "Dehradun (Uttarakhand), India",
-    type: "Internship",
-    tags: [
-      "React",
-      "Next.js",
-      "Node.js",
-      "PostgreSQL",
-      "Supabase"
-    ],
-    href: "https://www.offbeatpixels.com/",
-    img: "/offbeatpixels.png"
+    img: "/yugayatra.png",
   },
 ]
 
@@ -50,7 +47,7 @@ const page = () => {
       {/* Right Content */}
       <div className='md:w-3/5 p-4 md:p-8'>
 
-        <div className='rounded-none md:rounded-xl border-y md:border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#0D1117]'>
+        <div className='page-card rounded-none md:rounded-xl border-y md:border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-night'>
 
           {/* Header */}
           <div className='flex items-center gap-2 px-4 py-3 border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 md:rounded-t-xl'>
@@ -72,19 +69,25 @@ const page = () => {
           </div>
 
           {/* Experience List */}
-          <div className='divide-y divide-zinc-200 dark:divide-zinc-700'>
+          <div className='page-rows divide-y divide-zinc-200 dark:divide-zinc-700'>
 
             {Experience.map((experience) => (
               <div
                 key={experience.name}
-                className='p-5 md:p-6 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors'
+                className='row-lift p-5 md:p-6 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors'
               >
 
                 <div className='flex items-start gap-4'>
 
                   {/* Icon */}
-                  <div className='w-12 h-12 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 shrink-0 flex items-center justify-center'>
-                    <Image src={experience.img} alt={experience.name} width={48} height={48} />
+                  <div className='row-thumb w-12 h-12 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 shrink-0 flex items-center justify-center'>
+                    {experience.img ? (
+                      <Image src={experience.img} alt={experience.company} width={48} height={48} />
+                    ) : (
+                      <span className='text-sm font-bold text-blue-600 dark:text-blue-400'>
+                        {experience.company.split(' ')[0]}
+                      </span>
+                    )}
                   </div>
 
                   {/* Info */}
@@ -109,9 +112,11 @@ const page = () => {
                     </p>
 
                     {/* Description */}
-                    <p className='text-sm text-gray-500 dark:text-gray-400 mt-2 leading-relaxed'>
-                      {experience.desc}
-                    </p>
+                    <ul className='mt-2 space-y-1.5 list-disc pl-4 text-sm text-gray-500 dark:text-gray-400 leading-relaxed'>
+                      {experience.points.map(point => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
 
                     {/* Duration & Location */}
                     <div className='flex items-center gap-4 mt-3 flex-wrap'>
@@ -146,14 +151,16 @@ const page = () => {
                       </div>
 
                       {/* Link */}
-                      <Link
-                        href={experience.href}
-                        target='_blank'
-                        className='flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-blue-400 transition-colors'
-                      >
-                        <ExternalLink size={12} />
-                        Portfolio
-                      </Link>
+                      {experience.href && (
+                        <Link
+                          href={experience.href}
+                          target='_blank'
+                          className='flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-blue-400 transition-colors'
+                        >
+                          <ExternalLink size={12} />
+                          Website
+                        </Link>
+                      )}
 
                     </div>
 

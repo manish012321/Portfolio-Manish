@@ -20,9 +20,13 @@ import Sidebar from "./Sidebar";
 import Searchpage from "./Searchpage";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useScroll, useSpring } from "motion/react";
 
 const Navbar = ({ dark, setDark }) => {
   const pathname = usePathname();
+
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 35 });
 
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(true);
@@ -144,9 +148,9 @@ const Navbar = ({ dark, setDark }) => {
               className="p-2 rounded-lg border border-gray-300 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors cursor-pointer"
             >
               {dark ? (
-                <Sun size={17} />
+                <Sun key="sun" size={17} className="animate-theme-icon" />
               ) : (
-                <Moon size={17} />
+                <Moon key="moon" size={17} className="animate-theme-icon" />
               )}
             </button>
 
@@ -187,7 +191,7 @@ const Navbar = ({ dark, setDark }) => {
               key={item.href}
               href={item.href}
               className={`
-                flex items-center justify-center gap-1.5
+                relative flex items-center justify-center gap-1.5
                 px-3 sm:px-4
                 py-2.5 sm:py-3
                 text-xs sm:text-sm
@@ -198,7 +202,7 @@ const Navbar = ({ dark, setDark }) => {
                 dark:hover:bg-gray-800
                 ${
                   pathname === item.href
-                    ? "border-b-2 border-orange-500 font-medium text-gray-900 dark:text-white"
+                    ? "font-medium text-gray-900 dark:text-white"
                     : "text-gray-600 dark:text-gray-400"
                 }
               `}
@@ -214,10 +218,26 @@ const Navbar = ({ dark, setDark }) => {
                 {item.name}
               </span>
 
+              {/* Slides to the current page */}
+              {pathname === item.href && (
+                <motion.span
+                  layoutId="nav-underline"
+                  className="absolute inset-x-0 bottom-0 h-0.5 bg-buransh"
+                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                />
+              )}
+
             </Link>
           ))}
 
         </nav>
+
+        {/* Reading progress */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: progress }}
+          className="absolute inset-x-0 -bottom-px h-px origin-left bg-blue-500"
+        />
 
       </header>
 

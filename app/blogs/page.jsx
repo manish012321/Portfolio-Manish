@@ -46,7 +46,7 @@ const page = () => {
 
       {/* Right Content */}
       <div className='md:w-3/5 p-4 md:p-8'>
-        <div className='rounded-none md:rounded-xl border-y md:border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#0D1117]'>
+        <div className='page-card rounded-none md:rounded-xl border-y md:border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-night'>
 
           {/* File Header */}
           <div className='flex items-center gap-2 px-4 py-3 border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 md:rounded-t-xl'>
@@ -77,7 +77,7 @@ const page = () => {
             </div>
 
             {/* Blog List */}
-            <div className='space-y-4'>
+            <div className='page-rows space-y-4'>
               {blogs.map((blog) => (
                 <Link
                   key={blog.title}
@@ -92,7 +92,7 @@ const page = () => {
                     </h2>
                     <ArrowUpRight
                       size={16}
-                      className='text-gray-300 dark:text-gray-600 group-hover:text-blue-400 transition-colors shrink-0 mt-1'
+                      className='text-gray-300 dark:text-gray-600 group-hover:text-blue-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0 mt-1'
                     />
                   </div>
 

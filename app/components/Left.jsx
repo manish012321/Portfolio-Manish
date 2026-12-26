@@ -7,28 +7,28 @@ const Left = () => {
   return (
     <aside className="
       w-full md:w-2/5
-      md:h-screen md:sticky md:top-0 md:self-start
+      md:h-[calc(100vh-var(--header-h))] md:sticky md:top-[var(--header-h)] md:self-start
       flex justify-center
       border-r border-gray-200 dark:border-zinc-700
-      bg-gray-200 dark:bg-[#0D1117]
+      bg-gray-200 dark:bg-night
       overflow-y-auto
     ">
       <div className="
         min-h-full w-full
-        py-10 px-8
+        py-6 md:py-10 px-8
         flex flex-col items-center justify-center
         text-center gap-4
       ">
 
         {/* Avatar */}
-        <div className="w-40 h-40 rounded-full overflow-hidden ring-4 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-800 shrink-0">
+        <div className="w-28 h-28 md:w-40 md:h-40 rounded-full overflow-hidden ring-4 ring-blue-500 ring-offset-2 dark:ring-offset-zinc-800 shrink-0">
           <Image
             src="/image.png"
             alt="Manish Suriyal"
             height={160}
             width={160}
             priority
-            className="aspect-square object-cover hover:scale-105 transition-transform duration-300"
+            className="aspect-square w-full h-full object-cover hover:scale-105 transition-transform duration-300"
           />
         </div>
 
@@ -44,7 +44,7 @@ const Left = () => {
 
         {/* Bio */}
         <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-          Building responsive websites and powerful web applications.
+          Building scalable web applications with React, Next.js, TypeScript and Node.js.
         </p>
 
         {/* Divider */}
@@ -53,8 +53,8 @@ const Left = () => {
         {/* Location & GitHub */}
         <div className="flex flex-col gap-2 w-full">
           <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-            <MapPin size={16} className="text-blue-500" />
-            <span>Uttarakhand, India</span>
+            <MapPin size={16} className="shrink-0 text-blue-500" />
+            <span>Dehradun, Uttarakhand, India</span>
           </div>
 
           <Link
@@ -63,16 +63,16 @@ const Left = () => {
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
           >
-            <GitBranch size={16} className="text-blue-500" />
-            <span>github.com/manishsuriyal</span>
-            <ExternalLink size={12} />
+            <GitBranch size={16} className="shrink-0 text-blue-500" />
+            <span>github.com/manish012321</span>
+            <ExternalLink size={12} className="shrink-0" />
           </Link>
         </div>
 
         {/* Stats */}
         <div className="flex gap-6 w-full justify-center pt-2">
           <div className="text-center">
-            <p className="text-xl font-bold text-gray-900 dark:text-white">5</p>
+            <p className="text-xl font-bold text-gray-900 dark:text-white">6</p>
             <p className="text-xs text-gray-500 dark:text-gray-400">Projects</p>
           </div>
 
@@ -86,9 +86,9 @@ const Left = () => {
           <div className="w-px bg-gray-200 dark:bg-zinc-700" />
 
           <div className="text-center">
-            <p className="text-xl font-bold text-gray-900 dark:text-white">10+</p>
+            <p className="text-xl font-bold text-gray-900 dark:text-white">30+</p>
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              Technologies Learned
+              Technologies
             </p>
           </div>
         </div>
