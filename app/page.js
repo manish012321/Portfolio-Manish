@@ -3,6 +3,7 @@ import React from 'react'
 import Left from './components/Left'
 import Ridgeline from './components/Ridgeline'
 import { motion } from "motion/react"
+import { BrainCircuit, Braces, Database, SearchCheck } from "lucide-react"
 import EeveeGame from '../components/EeveeGame'
 
 
@@ -14,39 +15,39 @@ const stackItem = {
 
 const page = () => {
 
-  // Skills as listed on the resume. Items without an icon file show `short` instead.
+  // Skills as listed on the resume. Concepts with no official logo use a `Symbol` instead.
   const techStack = {
     Languages: [
       { name: "JavaScript", icon: "/javascript-svgrepo-com.svg" },
       { name: "TypeScript", icon: "/typescript-icon-svgrepo-com.svg" },
-      { name: "C++", short: "C++" },
+      { name: "C++", icon: "/tech/cplusplus.svg" },
       { name: "HTML5", icon: "/html-124-svgrepo-com.svg" },
-      { name: "CSS3", short: "CSS" },
+      { name: "CSS3", icon: "/tech/css.svg" },
     ],
     Frontend: [
       { name: "React", icon: "/reactjs-svgrepo-com.svg" },
       { name: "Next.js", icon: "/next-js-svgrepo-com.svg" },
       { name: "Redux Toolkit", icon: "/redux-svgrepo-com.svg" },
       { name: "Tailwind", icon: "/tailwind-css-svgrepo-com.svg" },
-      { name: "Zustand", short: "Zu" },
-      { name: "shadcn/ui", short: "//" },
+      { name: "Zustand", icon: "/tech/zustand.webp" },
+      { name: "shadcn/ui", icon: "/tech/shadcn.svg" },
     ],
     Backend: [
-      { name: "Node.js", short: "JS" },
+      { name: "Node.js", icon: "/tech/nodejs.svg" },
       { name: "Express", icon: "/express-svgrepo-com.svg" },
-      { name: "REST APIs", short: "API" },
-      { name: "WebSockets", short: "WS" },
-      { name: "OAuth 2.0", short: "OA" },
-      { name: "JWT", short: "JWT" },
+      { name: "REST APIs", Symbol: Braces },
+      { name: "WebSockets", icon: "/tech/websocket.svg" },
+      { name: "OAuth 2.0", icon: "/tech/oauth.svg" },
+      { name: "JWT", icon: "/tech/jwt.svg" },
     ],
     "Databases & ORM": [
       { name: "MongoDB", icon: "/mongo-svgrepo-com.svg" },
       { name: "PostgreSQL", icon: "/postgresql-svgrepo-com.svg" },
-      { name: "Supabase", short: "Sb" },
-      { name: "Redis", short: "Rd" },
-      { name: "Prisma", short: "Pr" },
-      { name: "Mongoose", short: "Mg" },
-      { name: "SQL", short: "SQL" },
+      { name: "Supabase", icon: "/tech/supabase.svg" },
+      { name: "Redis", icon: "/tech/redis.svg" },
+      { name: "Prisma", icon: "/tech/prisma.svg" },
+      { name: "Mongoose", icon: "/tech/mongoose.svg" },
+      { name: "SQL", Symbol: Database },
     ],
     "DevOps & Tools": [
       { name: "Git", icon: "/git-svgrepo-com.svg" },
@@ -54,14 +55,14 @@ const page = () => {
       { name: "Docker", icon: "/docker-svgrepo-com.svg" },
       { name: "Postman", icon: "/postman-svgrepo-com.svg" },
       { name: "Vercel", icon: "/vercel-svgrepo-com.svg" },
-      { name: "Render", short: "Re" },
-      { name: "Hostinger", short: "H" },
+      { name: "Render", icon: "/tech/render.svg" },
+      { name: "Hostinger", icon: "/tech/hostinger.svg" },
     ],
     "Additional Tools": [
-      { name: "Gemini API", short: "Ge" },
-      { name: "Groq API", short: "Gq" },
-      { name: "AI-assisted Dev", short: "AI" },
-      { name: "SEO", short: "SEO" },
+      { name: "Gemini API", icon: "/tech/gemini.svg" },
+      { name: "Groq API", icon: "/tech/groq.svg" },
+      { name: "AI-assisted Dev", Symbol: BrainCircuit },
+      { name: "SEO", Symbol: SearchCheck },
     ],
   }
 
@@ -179,7 +180,7 @@ const page = () => {
                           {tech.icon ? (
                             <img src={tech.icon} alt={tech.name} className='w-full h-full object-contain' />
                           ) : (
-                            <span aria-hidden='true' className='text-sm font-bold font-mono text-blue-700'>{tech.short}</span>
+                            <tech.Symbol aria-hidden='true' strokeWidth={1.75} className='w-full h-full p-0.5 text-blue-700' />
                           )}
                         </div>
                         <span className='text-xs text-gray-500 dark:text-gray-400 group-hover:text-blue-500 transition-colors'>
